@@ -1,0 +1,506 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil profissional do educador ou gestor no Pleiades Órbita.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "areaOfPractice": { "type": "string" },
+        "teachingStages": { "type": "array" },
+        "subjectsOfInterest": { "type": "array" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "activeRole": { "type": "string", "enum": ["professor", "coordenador", "gestor_escolar", "gestor_rede"] },
+        "activeSchoolId": { "type": "string" },
+        "activeNetworkId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ativo", "inativo"] },
+        "notifyInvites": { "type": "boolean" },
+        "notifyComments": { "type": "boolean" },
+        "notifyProjects": { "type": "boolean" },
+        "notifyCuratorship": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "areaOfPractice", "teachingStages", "subjectsOfInterest", "activeRole", "status", "notifyInvites", "notifyComments", "notifyProjects", "notifyCuratorship", "createdAt", "updatedAt"]
+    },
+    "School": {
+      "title": "School",
+      "description": "Instituição de ensino cadastrada na plataforma.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "inepCode": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "networkId": { "type": "string" },
+        "planTier": { "type": "string", "enum": ["orbita_livre", "orbita_professor", "orbita_escola", "orbita_rede"] },
+        "ownerId": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "managerUids": { "type": "array" },
+        "unitsCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ativo", "arquivado"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "city", "state", "planTier", "ownerId", "staffUids", "managerUids", "unitsCount", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SchoolUnit": {
+      "title": "SchoolUnit",
+      "description": "Unidade ou campus vinculado a uma escola.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["ativo", "arquivado"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "schoolName", "name", "city", "ownerId", "staffUids", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SchoolMember": {
+      "title": "SchoolMember",
+      "description": "Vínculo institucional e papel do usuário em uma escola.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "unitId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "role": { "type": "string", "enum": ["professor", "coordenador", "gestor_escolar"] },
+        "managerUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["ativo", "convidado", "inativo"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "schoolName", "userId", "userName", "userEmail", "role", "managerUids", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SchoolResource": {
+      "title": "SchoolResource",
+      "description": "Recurso físico, tecnológico ou espaço inventariado no Radar de Recursos da escola.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "unitId": { "type": "string" },
+        "unitName": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "availability": { "type": "string", "enum": ["disponivel", "em_uso", "manutencao"] },
+        "conservation": { "type": "string", "enum": ["otimo", "bom", "regular", "precisa_reparo"] },
+        "notes": { "type": "string" },
+        "responsibleName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "schoolName", "name", "category", "description", "quantity", "availability", "conservation", "responsibleName", "ownerId", "staffUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Network": {
+      "title": "Network",
+      "description": "Rede de ensino pública ou privada multiunidade.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "networkType": { "type": "string", "enum": ["municipal", "estadual", "privada", "comunitaria"] },
+        "region": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "managerUids": { "type": "array" },
+        "schoolCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ativo", "arquivado"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "networkType", "ownerId", "managerUids", "schoolCount", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "NetworkSchool": {
+      "title": "NetworkSchool",
+      "description": "Indicador consolidado e vínculo de escola em uma rede de ensino.",
+      "type": "object",
+      "properties": {
+        "networkId": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "unitCount": { "type": "integer" },
+        "resourceCount": { "type": "integer" },
+        "appliedCount": { "type": "integer" },
+        "projectCount": { "type": "integer" },
+        "managerUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["ativo", "inativo"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["networkId", "schoolId", "schoolName", "unitCount", "resourceCount", "appliedCount", "projectCount", "managerUids", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Experiência real de aprendizagem conectada a recursos e habilidades BNCC.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "mobilizingQuestion": { "type": "string" },
+        "challenge": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "stage": { "type": "string" },
+        "subjects": { "type": "array" },
+        "interdisciplinaryLinks": { "type": "array" },
+        "bnccCodes": { "type": "array" },
+        "bnccComputingCodes": { "type": "array" },
+        "computingAxes": { "type": "array" },
+        "objectives": { "type": "array" },
+        "durationMinutes": { "type": "integer" },
+        "requiredResources": { "type": "array" },
+        "alternativeResources": { "type": "array" },
+        "modality": { "type": "string" },
+        "lowCost": { "type": "boolean" },
+        "unplugged": { "type": "boolean" },
+        "usesTechnology": { "type": "boolean" },
+        "preparation": { "type": "string" },
+        "stepByStep": { "type": "array" },
+        "mediationQuestions": { "type": "array" },
+        "accessibilityAdaptations": { "type": "string" },
+        "learningEvidences": { "type": "string" },
+        "assessment": { "type": "string" },
+        "variations": { "type": "string" },
+        "references": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "reviewNotes": { "type": "string" },
+        "editorialStatus": { "type": "string", "enum": ["rascunho", "em_revisao", "correcao_solicitada", "aprovada", "publicada", "arquivada"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "mobilizingQuestion", "challenge", "gradeLevel", "stage", "subjects", "interdisciplinaryLinks", "bnccCodes", "bnccComputingCodes", "computingAxes", "objectives", "durationMinutes", "requiredResources", "alternativeResources", "modality", "lowCost", "unplugged", "usesTechnology", "preparation", "stepByStep", "mediationQuestions", "accessibilityAdaptations", "learningEvidences", "assessment", "variations", "references", "authorId", "authorName", "editorialStatus", "createdAt", "updatedAt"]
+    },
+    "CurriculumSkill": {
+      "title": "CurriculumSkill",
+      "description": "Habilidade oficial da BNCC ou BNCC Computação.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "officialText": { "type": "string" },
+        "stage": { "type": "string" },
+        "gradeRange": { "type": "string" },
+        "area": { "type": "string" },
+        "subject": { "type": "string" },
+        "computingAxis": { "type": "string" },
+        "knowledgeObject": { "type": "string" },
+        "sourceDocument": { "type": "string" },
+        "sourceSection": { "type": "string" },
+        "validationStatus": { "type": "string", "enum": ["validada", "pendente", "revisao"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "officialText", "stage", "gradeRange", "area", "subject", "computingAxis", "knowledgeObject", "sourceDocument", "sourceSection", "validationStatus", "createdAt", "updatedAt"]
+    },
+    "ThematicCollection": {
+      "title": "ThematicCollection",
+      "description": "Coleção temática ou trilha pedagógica organizada por coordenadores ou redes.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "theme": { "type": "string" },
+        "description": { "type": "string" },
+        "experienceIds": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["privada", "institucional", "rede", "publica"] },
+        "memberUids": { "type": "array" },
+        "schoolId": { "type": "string" },
+        "networkId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "theme", "description", "experienceIds", "visibility", "memberUids", "createdBy", "creatorName", "createdAt", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Experiência favoritada pelo educador.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "experienceId": { "type": "string" },
+        "experienceTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "experienceId", "experienceTitle", "createdAt"]
+    },
+    "ApplicationLog": {
+      "title": "ApplicationLog",
+      "description": "Registro privado do professor sobre aplicação ou adaptação de experiência (sem PII de estudantes).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "experienceId": { "type": "string" },
+        "experienceTitle": { "type": "string" },
+        "classGroupLabel": { "type": "string" },
+        "appliedDateLabel": { "type": "string" },
+        "adaptationNotes": { "type": "string" },
+        "reflectionNotes": { "type": "string" },
+        "evidencesSummary": { "type": "string" },
+        "sharedWithCommunity": { "type": "boolean" },
+        "schoolId": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "experienceId", "experienceTitle", "classGroupLabel", "appliedDateLabel", "adaptationNotes", "reflectionNotes", "evidencesSummary", "sharedWithCommunity", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Projeto interdisciplinar colaborativo conectando recursos e experiências.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "challenge": { "type": "string" },
+        "objectives": { "type": "array" },
+        "stages": { "type": "array" },
+        "subjects": { "type": "array" },
+        "gradeLevel": { "type": "string" },
+        "experienceIds": { "type": "array" },
+        "resourceNames": { "type": "array" },
+        "deadline": { "type": "string" },
+        "status": { "type": "string", "enum": ["planejamento", "em_andamento", "concluido", "arquivado"] },
+        "visibility": { "type": "string", "enum": ["privado", "institucional", "rede", "publico"] },
+        "evidencesSummary": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "networkId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "challenge", "objectives", "stages", "subjects", "gradeLevel", "experienceIds", "resourceNames", "deadline", "status", "visibility", "evidencesSummary", "ownerId", "ownerName", "participantUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Publicação profissional na Comunidade Pleiades.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "postType": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "relatedExperienceId": { "type": "string" },
+        "relatedExperienceTitle": { "type": "string" },
+        "tags": { "type": "array" },
+        "reactionCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ativo", "sinalizado", "removido"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorRole", "postType", "title", "content", "tags", "reactionCount", "commentCount", "status", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comentário em publicação da comunidade.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "content": { "type": "string" },
+        "status": { "type": "string", "enum": ["ativo", "removido"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorRole", "content", "status", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Denúncia de moderação na comunidade.",
+      "type": "object",
+      "properties": {
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pendente", "em_analise", "resolvido", "descartado"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetType", "targetId", "reason", "details", "reporterId", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Notificação interna do usuário.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "read": { "type": "boolean" },
+        "targetRoute": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "title", "body", "read", "createdAt"]
+    },
+    "Invitation": {
+      "title": "Invitation",
+      "description": "Convite institucional para participar de uma escola ou rede.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "networkId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "invitedEmail": { "type": "string" },
+        "role": { "type": "string", "enum": ["professor", "coordenador", "gestor_escolar"] },
+        "inviteCode": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "status": { "type": "string", "enum": ["pendente", "aceito", "revogado"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "schoolName", "invitedEmail", "role", "inviteCode", "createdBy", "status", "createdAt", "updatedAt"]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "Plano comercial do Pleiades Órbita.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "priceLabel": { "type": "string" },
+        "billingPeriod": { "type": "string" },
+        "maxUsers": { "type": "integer" },
+        "maxUnits": { "type": "integer" },
+        "features": { "type": "array" },
+        "status": { "type": "string", "enum": ["ativo", "inativo"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "priceLabel", "billingPeriod", "maxUsers", "maxUnits", "features", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Log imutável de auditoria administrativa e institucional.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado e preferências de cada usuário autenticado."
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Escolas cadastradas com acesso restrito aos membros e gestores."
+    },
+    "/schoolUnits/{unitId}": {
+      "schema": { "$ref": "#/entities/SchoolUnit" },
+      "description": "Unidades físicas pertencentes a uma escola."
+    },
+    "/schoolMembers/{membershipId}": {
+      "schema": { "$ref": "#/entities/SchoolMember" },
+      "description": "Vínculos multi-institucionais de professores, coordenadores e gestores."
+    },
+    "/schoolResources/{resourceId}": {
+      "schema": { "$ref": "#/entities/SchoolResource" },
+      "description": "Inventário real do Radar de Recursos por escola e unidade."
+    },
+    "/networks/{networkId}": {
+      "schema": { "$ref": "#/entities/Network" },
+      "description": "Redes de ensino vinculadas."
+    },
+    "/networkSchools/{linkId}": {
+      "schema": { "$ref": "#/entities/NetworkSchool" },
+      "description": "Indicadores consolidados de escolas vinculadas a uma rede."
+    },
+    "/experiences/{experienceId}": {
+      "schema": { "$ref": "#/entities/Experience" },
+      "description": "Catálogo oficial de experiências de aprendizagem e fluxo editorial."
+    },
+    "/curriculumSkills/{skillId}": {
+      "schema": { "$ref": "#/entities/CurriculumSkill" },
+      "description": "Habilidades oficiais da BNCC e BNCC Computação."
+    },
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/ThematicCollection" },
+      "description": "Coleções temáticas e trilhas organizadas por coordenadores e redes."
+    },
+    "/users/{userId}/favorites/{experienceId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "Favoritos individuais do educador."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ApplicationLog" },
+      "description": "Registros privados de aplicação e adaptação do professor."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Projetos interdisciplinares privados, institucionais, de rede ou públicos."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Publicações profissionais da Comunidade Pleiades."
+    },
+    "/communityPosts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comentários em publicações da comunidade."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Denúncias de moderação para revisão administrativa."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Central de notificações internas por usuário."
+    },
+    "/invitations/{inviteId}": {
+      "schema": { "$ref": "#/entities/Invitation" },
+      "description": "Convites institucionais para entrada em escolas."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPlan" },
+      "description": "Estrutura comercial de planos Pleiades Órbita."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Logs imutáveis de auditoria administrativa."
+    }
+  }
+}

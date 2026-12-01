@@ -1,0 +1,6 @@
+{
+  "name": "Pleiades Órbita",
+  "description": "Plataforma educacional multi-institucional que transforma recursos escolares disponíveis em experiências reais de aprendizagem alinhadas à BNCC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
